@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cou7tc0gp4d8k"]
+
+[ext_resource type="Script" uid="uid://byffsmqvtwhpk" path="res://script/sound_manager.gd" id="1_4peq4"]
+[ext_resource type="AudioStream" uid="uid://bk4uhnyxn2xah" path="res://assets/sfx/jump.wav" id="2_oc13d"]
+
+[node name="SoundManager" type="Node"]
+script = ExtResource("1_4peq4")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("2_oc13d")
