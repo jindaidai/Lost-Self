@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbldq6agb5hy0"]
+
+[ext_resource type="Script" uid="uid://bylvv7jmkkt8i" path="res://script/class/enemy.gd" id="1_5uy6h"]
+[ext_resource type="Script" uid="uid://pu8pkib5pe1m" path="res://script/class/hurtbox.gd" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://qroq5ot8286t" path="res://script/class/hitbox.gd" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://cwms05obnjevy" path="res://script/class/statemachine.gd" id="4_c4w8v"]
+[ext_resource type="Script" uid="uid://dc68t1hg6rmhp" path="res://script/class/stats.gd" id="5_c4w8v"]
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_5uy6h")
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Graphics"]
+
+[node name="HurtBox" type="Area2D" parent="Graphics"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_md0e3")
+metadata/_custom_type_script = "uid://pu8pkib5pe1m"
+
+[node name="HitBox" type="Area2D" parent="Graphics"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_4ra3w")
+metadata/_custom_type_script = "uid://qroq5ot8286t"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Body" type="CollisionShape2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4_c4w8v")
+metadata/_custom_type_script = "uid://cwms05obnjevy"
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("5_c4w8v")
+max_health = 3
+metadata/_custom_type_script = "uid://dc68t1hg6rmhp"

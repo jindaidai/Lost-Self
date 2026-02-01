@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://e4h77as3s2r3"]
+
+[ext_resource type="Script" uid="uid://qroq5ot8286t" path="res://script/class/hitbox.gd" id="1_4r3pj"]
+[ext_resource type="Script" uid="uid://cbqkfy8tovr45" path="res://script/leaf.gd" id="1_y2xad"]
+[ext_resource type="Texture2D" uid="uid://w6fv0oh55v6s" path="res://assets/enemy/leaf.png" id="2_h5d7w"]
+[ext_resource type="Script" uid="uid://dc68t1hg6rmhp" path="res://script/class/stats.gd" id="2_r6846"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nx2nx"]
+size = Vector2(9, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ie5w"]
+size = Vector2(9, 3)
+
+[node name="Leaf" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_y2xad")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_h5d7w")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_nx2nx")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_4r3pj")
+metadata/_custom_type_script = "uid://qroq5ot8286t"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_5ie5w")
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("2_r6846")
+max_health = 1
+metadata/_custom_type_script = "uid://dc68t1hg6rmhp"
